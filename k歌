@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>麦霸K歌 - 年轻人的在线K歌平台</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+
+    :root {
+      --primary: #ff2e63;
+      --secondary: #08d9d6;
+      --dark: #252a34;
+      --light: #eaeaea;
+    }
+
+    body {
+      background: #121212;
+      color: var(--light);
+      overflow-x: hidden;
+    }
+
+    /* 导航栏 */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 30px;
+      background: rgba(0, 0, 0, 0.85);
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      backdrop-filter: blur(10px);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 22px;
+      font-weight: bold;
+      color: #fff;
+    }
+
+    .logo img {
+      height: 50px;
+      width: auto;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+    }
+
+    .nav-links a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 15px;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    /* 横幅 */
+    .banner {
+      height: 460px;
+      background: linear-gradient(135deg, #ff2e63, #6a11cb);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+      border-radius: 0 0 40px 40px;
+    }
+
+    .banner h1 {
+      font-size: 48px;
+      margin-bottom: 12px;
+    }
+
+    .banner p {
+      font-size: 18px;
+      opacity: 0.9;
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      padding: 12px 30px;
+      border-radius: 50px;
+      border: none;
+      background: var(--dark);
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #000;
+      transform: scale(1.05);
+    }
+
+    /* 歌单区域 */
+    .section {
+      padding: 40px 30px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-size: 24px;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title::before {
+      content: "";
+      width: 6px;
+      height: 24px;
+      background: var(--primary);
+      border-radius: 3px;
+    }
+
+    .song-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 20px;
+    }
+
+    .song-card {
+      background: #1e1e1e;
+      border-radius: 16px;
+      overflow: hidden;
+      transition: 0.3s;
+      cursor: pointer;
+    }
+
+    .song-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 10px 30px rgba(255, 46, 99, 0.2);
+    }
+
+    .song-cover {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+    }
+
+    .song-info {
+      padding: 12px;
+    }
+
+    .song-name {
+      font-size: 15px;
+      font-weight: 500;
+      margin-bottom: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .singer {
+      font-size: 12px;
+      color: #aaa;
+    }
+
+    /* 底部播放器 */
+    .player {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      background: rgba(0, 0, 0, 0.9);
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      backdrop-filter: blur(10px);
+    }
+
+    .player-cover {
+      width: 48px;
+      height: 48px;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+
+    .player-text {
+      flex: 1;
+    }
+
+    .player-title {
+      font-size: 14px;
+    }
+
+    .player-singer {
+      font-size: 12px;
+      color: #888;
+    }
+
+    .player-controls {
+      display: flex;
+      gap: 16px;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    /* 响应式适配 */
+    @media (max-width: 768px) {
+      .banner h1 {
+        font-size: 32px;
+      }
+      .nav-links {
+        gap: 14px;
+      }
+      .logo span {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 导航栏（已嵌入你的Logo） -->
+  <nav>
+    <div class="logo">
+      < img src="https://picsum.photos/seed/karaoke-logo/200/200" alt="麦霸K歌Logo">
+      <span>麦霸K歌</span>
+    </div>
+    <div class="nav-links">
+      <a href=" ">首页</a >
+      <a href="#">点歌台</a >
+      <a href="#">排行榜</a >
+      <a href="#">我的歌单</a >
+      <a href="#">登录</a >
+    </div>
+  </nav>
+
+  <!-- 横幅区域 -->
+  <div class="banner">
+    <h1>想唱就唱，做自己的主角</h1>
+    <p>年轻人专属在线K歌平台，百万曲库免费唱</p >
+    <button class="btn">立即开唱</button>
+  </div>
+
+  <!-- 热门推荐歌单 -->
+  <section class="section">
+    <h2 class="section-title">热门推荐</h2>
+    <div class="song-list">
+      <div class="song-card">
+        < img class="song-cover" src="https://picsum.photos/seed/song1/300/300" alt="歌曲封面">
+        <div class="song-info">
+          <div class="song-name">如果爱忘了</div>
+          <div class="singer">戚薇</div>
+        </div>
+      </div>
+      <div class
